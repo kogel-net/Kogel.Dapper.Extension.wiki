@@ -68,57 +68,58 @@ using Kogel.Dapper.Extension.MsSql;
 `var users = conn.QuerySet<users>().Where(x => x.code != "1").Get();`
 模糊查询
 
-`var users1 = conn.QuerySet<users>().Where(x => x.name.Contains("Y")).Get();`
+var users1 = conn.QuerySet<users>().Where(x => x.name.Contains("Y")).Get();
 修改
 
 `var users=new users();          `
-`users.name = Guid.NewGuid().ToString();`
-`users.createDate = DateTime.Now;`
-`int result = conn.CommandSet<users>().Where(x => x.id == 4).Update(users);`
+users.name = Guid.NewGuid().ToString();
+users.createDate = DateTime.Now;
+int result = conn.CommandSet<users>().Where(x => x.id == 4).Update(users);
+`
  
 自定义修改(修改指定字段)
 
-`int result = conn.CommandSet<Comment>()`
-                    `.Where(x => x.Content == "test")`
-                    `.Update(x => new Comment`
-                    `{`
-                        `Content = "test1"`
-                    `});`
+`int result = conn.CommandSet<Comment>()
+                    .Where(x => x.Content == "test")
+                    .Update(x => new Comment`
+                    {
+                        Content = "test1"`
+                    });`
 新增  
 
-`int result = conn.CommandSet<users>()`
-                 `.Insert(new users() { `
-                       `code = Guid.NewGuid().ToString(), `
-                       `name = "test", createWay = 1, `
-                       `createDate = DateTime.Now, `
-                       `roleId = 2 `
-                 `});　`
+`int result = conn.CommandSet<users>()
+                  .Insert(new users() { 
+                       code = Guid.NewGuid().ToString(), 
+                       name = "test", createWay = 1, 
+                       createDate = DateTime.Now, 
+                       roleId = 2 
+                  });　`
  
 
 删除
 
-`int result = conn.CommandSet<users>()`
-              `.Where(x => x.roleId == 2 && x.name == users2.name)`
-              `.Delete();`
+`int result = conn.CommandSet<users>()
+              .Where(x => x.roleId == 2 && x.name == users2.name)
+              .Delete();`
 
 如果想使用事务
 
 `using (var conn = new SqlConnection(mysqlConnection))`
-            `{`
-                `//必须先打开数据库`
-                `conn.Open();`
-                `//创建事务对象`
-                `var transaction = conn.BeginTransaction();`
-                `//使用事务对象做修改`
-                `var result = conn.CommandSet<Comment>(transaction)`
-                    `.Where(x => x.Id.Equals(1))`
-                    `.Update(x => new Comment()`
-                    `{`
-                        `Content = "test"`
-                    `});`
-                `//提交事务，回滚使用  transaction.Rollback();`
-                `transaction.Commit();`
-`}`
+            {
+                //必须先打开数据库
+                conn.Open();
+                //创建事务对象
+                var transaction = conn.BeginTransaction();
+                //使用事务对象做修改`
+                var result = conn.CommandSet<Comment>(transaction)
+                    .Where(x => x.Id.Equals(1))
+                    .Update(x => new Comment()
+                    {
+                        Content = "test"
+                    });
+                //提交事务，回滚使用  transaction.Rollback();
+                transaction.Commit();
+}`
 　　
 
 
@@ -126,10 +127,10 @@ using Kogel.Dapper.Extension.MsSql;
 
 Join<主表,副表>(主表关联字段，副表关联字段)
 
-`var list = conn.QuerySet<users>()`
-           `.Where(x => x.code != "1")`
-           `.Join<users, project_Role>(x => x.roleId, y => y.id)`
-           `.ToList();`
+`var list = conn.QuerySet<users>()
+           .Where(x => x.code != "1")
+           .Join<users, project_Role>(x => x.roleId, y => y.id)
+           .ToList();`
 　　
 
 连表查询可以渲染成指定实体类,例如动态类型(dynamic)
